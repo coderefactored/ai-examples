@@ -139,6 +139,8 @@ You need a key, and OpenAI charges for the tokens you use. The key is read from 
 
 In the video, the models were the 4-bit builds `ai/gemma3:4B-Q4_K_M` and `ai/llama3.2:3B-Q4_K_M` from Docker Hub, running in Ollama 0.40.26 on a CPU. Your answers, times and token counts will differ.
 
+We also ran ways 1 and 2 with the models from `ollama pull`, and both work. They are other builds, so the answers are not always the same. For the review below, the downloaded Gemma 3 answered `"mood":"UNHAPPY"`, and the video shows `MIXED`. The problems and `needsReply` had the same meaning.
+
 ## 3. Run the tests
 
 The tests use a fake model with fixed answers, so they need no model, no key and no Ollama:
@@ -227,15 +229,15 @@ So use Qwen 3 for this part. The settings files stay as they are, with Gemma 3.
 
 The answer in our run (yours can be a little different):
 
-    Your order #1007 has been shipped and is expected to arrive on Friday.
+    Your order 1007 has been shipped and is expected to arrive on Friday. Let me know if you need further assistance!
 
 The application log shows that your Java method really ran:
 
     TOOL orderStatus(1007)
 
-Qwen 3 thinks before it answers. On our CPU, the first answer took 61 seconds, with loading the model, and the second took 7 seconds. If you get a timeout, raise `spring.ai.openai.timeout` in `application-compatible.properties`.
+Qwen 3 thinks before it answers. With the model from `ollama pull`, our two runs took 88 and 80 seconds on a CPU. Another build took 61 and 7 seconds. If you get a timeout, raise `spring.ai.openai.timeout` in `application-compatible.properties`.
 
-Tested with the 4-bit build `ai/qwen3:4B-UD-Q4_K_XL` from Docker Hub, in Ollama 0.40.26. The `qwen3:4b` that `ollama pull` downloads can be a slightly different build of Qwen 3 (4B).
+Tested with `qwen3:4b` from `ollama pull` and with `ai/qwen3:4B-UD-Q4_K_XL` from Docker Hub, in Ollama 0.40.26, two runs each.
 
 ## 5. Where the chat is stored
 
