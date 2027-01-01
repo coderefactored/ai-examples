@@ -61,7 +61,7 @@
         </dependency>
       </dependencies>
     </profile>
-    <!-- a local model instead: mvn -Pollama spring-boot:run -->
+    <!-- way 2, the native Ollama starter: ./mvnw -Pollama spring-boot:run -Dspring-boot.run.profiles=ollama -->
     <profile>
       <id>ollama</id>
       <dependencies>

@@ -1,0 +1,3 @@
+# Keep the line endings that each wrapper script needs, on every operating system.
+/mvnw text eol=lf
+*.cmd text eol=crlf
