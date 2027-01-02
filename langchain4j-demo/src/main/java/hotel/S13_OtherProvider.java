@@ -11,9 +11,9 @@ import java.time.Duration;
 public class S13_OtherProvider {
   public static void main(String[] args) {
     var model = OpenAiChatModel.builder()
-        .baseUrl("http://localhost:11434/v1")
+        .baseUrl(Models.URL + "/v1")   // http://localhost:11434/v1
         .apiKey("not-used")
-        .modelName("qwen3:4b-instruct")
+        .modelName(Models.TEXT_MODEL)  // qwen3:4b-instruct
         .timeout(Duration.ofMinutes(5))
         .build();
 

@@ -1,0 +1,41 @@
+name: langchain4j-demo
+
+on:
+  push:
+    paths:
+      - "langchain4j-demo/**"
+      - ".github/workflows/langchain4j-demo.yml"
+  pull_request:
+    paths:
+      - "langchain4j-demo/**"
+      - ".github/workflows/langchain4j-demo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ["17", "21"]
+    defaults:
+      run:
+        working-directory: langchain4j-demo
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+          cache-dependency-path: langchain4j-demo/pom.xml
+      # The tests use a fake model: no API key, no Ollama and no model download.
+      - name: Build and test
+        run: mvn -B clean verify
